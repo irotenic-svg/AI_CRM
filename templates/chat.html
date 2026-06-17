@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SeaChat 对话</title>
+    <link rel="stylesheet" href="/static/chat.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SeaChat</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="收起侧边栏">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        开启新对话
+      </button>
+
+      <div class="phone-input-row">
+        <input id="phoneNumber" type="text" placeholder="输入手机号后按回车" value="" />
+      </div>
+
+      <div class="history-section" id="historySection">
+        <div class="history-label">历史对话</div>
+        <div class="history-list" id="convItems">
+          <div class="conv-empty">暂无对话</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-user" id="footerUser">
+          <div class="footer-avatar">U</div>
+          <div class="footer-info">
+            <div class="footer-name" id="footerName">未登录</div>
+            <div class="footer-phone" id="footerPhone"></div>
+          </div>
+        </div>
+        <a href="/" class="footer-link" title="管理面板">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="header">
+        <button class="menu-btn" id="menuBtn" title="展开侧边栏">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+          </svg>
+        </button>
+        <span>SeaChat 对话</span>
+        <span class="badge" id="phoneDisplay">未设置号码</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty-state" id="empty-state">
+          <div class="icon">💬</div>
+          <h3>SeaChat 对话助手</h3>
+          <p>输入你的问题，获取 AI 职业/课程咨询回答。</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-card">
+          <textarea
+            id="chatInput"
+            rows="1"
+            placeholder="输入你的问题…… Shift+Enter 换行，Enter 发送"
+            autocomplete="off"
+          ></textarea>
+          <div class="input-toolbar">
+            <div class="toolbar-left">
+              <span class="model-badge">DeepSeek V4</span>
+            </div>
+            <div class="toolbar-right">
+              <button id="sendBtn" class="send-btn" title="发送 (Enter)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/chat.js"></script>
+  </body>
+</html>
